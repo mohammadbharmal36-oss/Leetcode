@@ -3,7 +3,7 @@ public:
     int countPaths(int n, vector<vector<int>>& roads) {
         int mod=1e9+7;
         vector<vector<pair<int,int>>> v(n);
-        for(auto l:roads){
+        for(auto &l:roads){
             v[l[0]].push_back({l[1],l[2]});
             v[l[1]].push_back({l[0],l[2]});
         }
@@ -18,7 +18,7 @@ public:
             s.erase(s.begin());
             int node=it.second;
             long long d=it.first;
-            for(auto l:v[node]){
+            for(auto &l:v[node]){
                 int adj = l.first;
                 int wt = l.second;
                 if(d+wt<dis[adj]){
